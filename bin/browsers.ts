@@ -18,4 +18,11 @@ const browserNames = new Map<string, string>([
 	['samsung', 'Samsung web browser']
 ])
 
-export default browserNames
+export const serialize = ([id, version]: [string, number]) =>
+	`${browserNames.get(id) ?? id}: ${version}`
+
+export const getBrowserScope = (getBrowsers: () => string[]) => (): string =>
+	getBrowsers()
+		.map((id) => browserNames.get(id))
+		.filter((name): name is string => typeof name === 'string')
+		.join('\n')

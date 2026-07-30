@@ -1,3 +1,17 @@
+export default function getHelpText(
+	text: string,
+	columns?: number | undefined
+): string {
+	let maxWidth = 80
+	if (columns && columns > 80) {
+		maxWidth = columns
+	}
+	return text
+		.split('\n')
+		.flatMap((line) => divideLine(line, maxWidth))
+		.join('\n')
+}
+
 const padStringWithSpaces = (word: string, padsLeft = 0): string =>
 	padsLeft > 0 ? ` ${padStringWithSpaces(word, padsLeft - 1)}` : word
 
@@ -31,16 +45,3 @@ function divideLine(text: string, maxWidth: number): string[] {
 		)
 	)
 }
-
-const getHelpText = (text: string, columns: number | undefined): string => {
-	const maxWidth =
-		typeof columns === 'number' && Number.isInteger(columns) && columns > 80
-			? columns
-			: 80
-	return text
-		.split('\n')
-		.flatMap((line) => divideLine(line, maxWidth))
-		.join('\n')
-}
-
-export default getHelpText

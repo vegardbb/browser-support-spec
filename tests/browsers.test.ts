@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { getBrowserScope } from '../fake/fakeCanIUse.ts'
-import getScope from '../bin/getBrowserScope.ts'
+import { serialize, getBrowserScope as getScope } from '../bin/browsers.ts'
 
 const expectedScope = `Chrome for Android
 Firefox for Android
@@ -22,4 +22,11 @@ Samsung web browser`
 
 test('gets the browser scope and converts it to a newline-separated string', () => {
 	assert.equal(getScope(getBrowserScope)(), expectedScope)
+})
+
+test('serializes an unknown browser', () => {
+	assert.equal(
+		serialize(['kaios', 4.3]),
+		'kaios: 4.3'
+	)
 })
