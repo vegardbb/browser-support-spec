@@ -12,13 +12,13 @@ Each of the test cases on the project is identified by a capital letter. Each le
 
 ```javascript
 // case A
-import assert from 'node:assert/strict';
-import test from 'node:test';
+import assert from 'node:assert/strict'
+import test from 'node:test'
 
 test('Name of test case A', () => {
-  // Code for test case A goes here
-  assert.equal(actual, expected);
-});
+	// Code for test case A goes here
+	assert.equal(actual, expected)
+})
 ```
 
 ### A) searches for features containing the keyword 'radius'

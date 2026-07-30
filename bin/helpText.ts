@@ -1,4 +1,4 @@
-import { getVersion } from '../getVersion.ts';
+import { getVersion } from '../getVersion.ts'
 
 const helpText = `
 browser-support-spec
@@ -33,6 +33,6 @@ Author
   Vegard Bjerkli Bugge (vegardbb)
 
 browser-support-spec ${getVersion()}, built on 30 Jul 2026
-`;
+`
 
-export default helpText;
+export default helpText

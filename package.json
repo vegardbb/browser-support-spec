@@ -1,67 +1,67 @@
 {
-  "name": "browser-support-spec",
-  "version": "2.0.0",
-  "description": "\"Node-based command line application which generates a list of browsers which supports the input web technologies, by searching the CanIUse API.\"",
-  "engines": {
-    "node": ">=24.15.0"
-  },
-  "type": "module",
-  "main": "bin/index.ts",
-  "c8": {
-    "all": true,
-    "exclude": [
-      "bin/index.ts",
-      "coverage/*"
-    ],
-    "reporter": [
-      "text",
-      "html"
-    ]
-  },
-  "scripts": {
-    "check-types": "tsc",
-    "report-coverage": "c8 node --test tests/*.test.ts",
-    "test": "node --test tests/*.test.ts",
-    "version": "node ./bin/index.ts version"
-  },
-  "bin": {
-    "browser-support-spec": "./bin/index.ts"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vegardbb/browser-support-spec.git"
-  },
-  "author": "\"Vegard Bjerkli Bugge\"",
-  "license": "MIT",
-  "keywords": [
-    "caniuse",
-    "browserlist",
-    "generate",
-    "query",
-    "API",
-    "web",
-    "technology",
-    "features",
-    "browser",
-    "support",
-    "specification",
-    "spec",
-    "html",
-    "css",
-    "javascript"
-  ],
-  "bugs": {
-    "url": "https://github.com/vegardbb/browser-support-spec/issues"
-  },
-  "homepage": "https://github.com/vegardbb/browser-support-spec#readme",
-  "dependencies": {
-    "caniuse-api": "^4.0.0"
-  },
-  "devDependencies": {
-    "@types/caniuse-api": "^3.0.6",
-    "@types/node": "^26.1.2",
-    "c8": "^12.0.0",
-    "prettier": "^3.9.6",
-    "typescript": "^7.0.2"
-  }
+	"name": "browser-support-spec",
+	"version": "2.0.0",
+	"description": "\"Node-based command line application which generates a list of browsers which supports the input web technologies, by searching the CanIUse API.\"",
+	"engines": {
+		"node": ">=24.15.0"
+	},
+	"type": "module",
+	"main": "bin/index.ts",
+	"c8": {
+		"all": true,
+		"exclude": [
+			"bin/index.ts",
+			"coverage/*"
+		],
+		"reporter": [
+			"text",
+			"html"
+		]
+	},
+	"scripts": {
+		"check-types": "tsc",
+		"report-coverage": "c8 node --test tests/*.test.ts",
+		"test": "node --test tests/*.test.ts",
+		"version": "node ./bin/index.ts version"
+	},
+	"bin": {
+		"browser-support-spec": "./bin/index.ts"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/vegardbb/browser-support-spec.git"
+	},
+	"author": "\"Vegard Bjerkli Bugge\"",
+	"license": "MIT",
+	"keywords": [
+		"caniuse",
+		"browserlist",
+		"generate",
+		"query",
+		"API",
+		"web",
+		"technology",
+		"features",
+		"browser",
+		"support",
+		"specification",
+		"spec",
+		"html",
+		"css",
+		"javascript"
+	],
+	"bugs": {
+		"url": "https://github.com/vegardbb/browser-support-spec/issues"
+	},
+	"homepage": "https://github.com/vegardbb/browser-support-spec#readme",
+	"dependencies": {
+		"caniuse-api": "^4.0.0"
+	},
+	"devDependencies": {
+		"@types/caniuse-api": "^3.0.6",
+		"@types/node": "^26.1.2",
+		"c8": "^12.0.0",
+		"prettier": "^3.9.6",
+		"typescript": "^7.0.2"
+	}
 }

@@ -1,8 +1,8 @@
-import assert from 'node:assert/strict';
-import test from 'node:test';
+import assert from 'node:assert/strict'
+import test from 'node:test'
 
-import { getBrowserScope } from '../fake/fakeCanIUse.ts';
-import getScope from '../bin/getBrowserScope.ts';
+import { getBrowserScope } from '../fake/fakeCanIUse.ts'
+import getScope from '../bin/getBrowserScope.ts'
 
 const expectedScope = `Chrome for Android
 Firefox for Android
@@ -18,8 +18,8 @@ Safari for iOS
 Opera for mobile devices
 Opera
 Safari
-Samsung web browser`;
+Samsung web browser`
 
 test('gets the browser scope and converts it to a newline-separated string', () => {
-  assert.equal(getScope(getBrowserScope)(), expectedScope);
-});
+	assert.equal(getScope(getBrowserScope)(), expectedScope)
+})
