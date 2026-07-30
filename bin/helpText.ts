@@ -1,14 +1,15 @@
-const v = require('../getVersion')
-module.exports = `
+import { getVersion } from '../getVersion.js';
+
+const helpText = `
 browser-support-spec
 
-A command line utlity for creating a browserlist support file based on a set of web technologies.
+A command line utility for creating a browserlist support file based on a set of web technologies.
 
 Synopsis
   browser-support-spec {scope | search keyword | list feature... | print feature...  | version | help}
 
 Description
-  browser-support-spec is a command-line tool, which runs in the NodeJS runtime environment. You are therefore required to have v10 (or later) of NodeJS installed for this software to run. It runs queries on the CanIUseAPI to generate browser support lists containing the names of all the web browsers which supports all of the required web features specified in the query.
+  browser-support-spec is a command-line tool that runs in the Node.js runtime environment. You are therefore required to have Node.js v24.15 (or later) installed for this software to run. It runs queries on the CanIUse API to generate browser support lists containing the names of all the web browsers that support all of the required web features specified in the query.
 
   browser-support-spec accepts the following commands:
 
@@ -31,5 +32,7 @@ Bugs
 Author
   Vegard Bjerkli Bugge (vegardbb)
 
-browser-support-spec ${v()}, built on 5 May 2020
+browser-support-spec ${getVersion()}, built on 30 Jul 2026
 `;
+
+export default helpText;

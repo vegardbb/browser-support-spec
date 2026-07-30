@@ -1,6 +1,7 @@
 # Testing
 fake/
 tests/
+coverage/
 
 # Root level files
 browser-support-spec.code-workspace

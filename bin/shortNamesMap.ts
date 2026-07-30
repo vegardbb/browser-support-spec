@@ -1,4 +1,4 @@
-module.exports = new Map([
+const browserNames = new Map<string, string>([
   ['and_chr', 'Chrome for Android'],
   ['and_ff', 'Firefox for Android'],
   ['and_qq', 'QQ for Android'],
@@ -17,3 +17,5 @@ module.exports = new Map([
   ['safari', 'Safari'],
   ['samsung', 'Samsung web browser'],
 ]);
+
+export default browserNames;

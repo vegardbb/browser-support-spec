@@ -1,5 +1,17 @@
 # browser-support-spec
-NodeJS-based command line application which generates a list of browsers which supports the input web technologies, by searching the CanIUse API.
+Node.js command-line application that generates a list of browsers that support the requested web technologies by searching the CanIUse API.
+
+## Development
+
+This project requires Node.js 24.15 or later. The TypeScript 7 source is compiled to Node ESM in `dist/`.
+
+```bash
+npm install
+npm run check-types
+npm test
+```
+
+Use `npm run build` to compile the executable and `npm run report-coverage` to produce a coverage report. Do not edit generated files in `dist/`.
 
 ## Setup
 

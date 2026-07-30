@@ -1,17 +1,12 @@
-// caniuse.find('inline-flex') yields ['flexbox']
-// caniuse.find('radius') yields ['border-radius']
-exports.find = function fakeFind(query) {
+import type { SupportMap } from '../list.js';
+
+export const find = (query: string): string[] => {
   if (query === 'inline-flex' || query === 'flexbox') return ['flexbox'];
   if (query === 'radius' || query === 'border-radius') return ['border-radius'];
   return [];
 };
 
-// Legend:
-// y: Since which browser version the feature is available
-// n: Up to which browser version the feature is unavailable
-// a: Up to which browser version the feature is partially supported
-// x: Up to which browser version the feature is prefixed
-exports.getSupport = function fakeGetSupport(feature) {
+export const getSupport = (feature: string): SupportMap => {
   if (feature === 'border-radius') {
     return {
       and_chr: { y: 67 },
@@ -32,12 +27,14 @@ exports.getSupport = function fakeGetSupport(feature) {
       safari: { y: 3.1, x: 4 },
       samsung: { y: 4 },
     };
-  } else if (feature === 'flexbox') {
+  }
+
+  if (feature === 'flexbox') {
     return {
       and_chr: { y: 75 },
       and_ff: { y: 67 },
       and_qq: { y: 1.2 },
-      and_uc: { y: 12.12 },  
+      and_uc: { y: 12.12 },
       android: { a: 4.3, y: 4.4, x: 4.3 },
       baidu: { y: 7.12 },
       chrome: { y: 21, x: 28 },
@@ -45,18 +42,19 @@ exports.getSupport = function fakeGetSupport(feature) {
       firefox: { a: 2, x: 2, y: 28 },
       ie: { n: 9, x: 10, a: 11 },
       ie_mob: { y: 11, a: 10 },
-      ios_saf: { a: 6.1, y: 7.0, x: 8 },
-      op_mini: { y: "all" },
+      ios_saf: { a: 6.1, y: 7, x: 8 },
+      op_mini: { y: 'all' },
       op_mob: { n: 12, y: 12.1 },
       opera: { n: 11.5, y: 12.1 },
       safari: { y: 6.1, x: 7.1, a: 6 },
       samsung: { y: 4 },
     };
   }
-  return Object.create(null);
+
+  return {};
 };
 
-exports.getBrowserScope = () => [
+export const getBrowserScope = (): string[] => [
   'and_chr',
   'and_ff',
   'and_qq',
@@ -71,6 +69,5 @@ exports.getBrowserScope = () => [
   'op_mob',
   'opera',
   'safari',
-  'samsung'
+  'samsung',
 ];
-

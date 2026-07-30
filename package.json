@@ -1,18 +1,51 @@
 {
   "name": "browser-support-spec",
-  "version": "1.0.2",
-  "description": "\"Javascript-based command line application which generates a list of browsers which supports the input web technologies, by searching the CanIUse API.\"",
+  "version": "2.0.0",
+  "description": "\"Node-based command line application which generates a list of browsers which supports the input web technologies, by searching the CanIUse API.\"",
   "engines": {
-    "node": ">=10.15.0"
+    "node": ">=24.15.0"
   },
-  "main": "bin/index.js",
+  "type": "module",
+  "main": "dist/bin/index.js",
+  "files": [
+    "dist/bin",
+    "dist/getVersion.d.ts",
+    "dist/getVersion.js",
+    "dist/getVersion.js.map",
+    "dist/list.d.ts",
+    "dist/list.js",
+    "dist/list.js.map",
+    "dist/package.json",
+    "dist/search.d.ts",
+    "dist/search.js",
+    "dist/search.js.map"
+  ],
+  "c8": {
+    "all": true,
+    "include": [
+      "dist/**/*.js"
+    ],
+    "exclude": [
+      "dist/bin/index.js",
+      "dist/fake/**",
+      "dist/tests/**",
+      "coverage/*"
+    ],
+    "reporter": [
+      "text",
+      "html"
+    ]
+  },
   "scripts": {
-    "version": "node -e \"console.log(require('./getVersion.js')())\"",
-    "report-coverage": "nyc ava",
-    "test": "ava"
+    "build": "tsc",
+    "check-types": "tsc --noEmit",
+    "prepack": "npm run build",
+    "report-coverage": "npm run build --silent && c8 ava \"dist/tests/**/*.test.js\"",
+    "test": "npm run build --silent && ava \"dist/tests/**/*.test.js\"",
+    "version": "npm run build --silent && node ./dist/bin/index.js version"
   },
   "bin": {
-    "browser-support-spec": "./bin/index.js"
+    "browser-support-spec": "./dist/bin/index.js"
   },
   "repository": {
     "type": "git",
@@ -45,7 +78,10 @@
     "caniuse-api": "^3.0.0"
   },
   "devDependencies": {
-    "ava": "^5.2.0",
-    "nyc": "^15.0.1"
+    "@types/caniuse-api": "^3.0.6",
+    "@types/node": "^26.1.2",
+    "ava": "^8.0.0",
+    "c8": "^12.0.0",
+    "typescript": "^7.0.2"
   }
 }
