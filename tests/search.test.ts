@@ -1,7 +1,7 @@
 import test from 'ava';
 
-import { find } from '../fake/fakeCanIUse.js';
-import search from '../search.js';
+import { find } from '../fake/fakeCanIUse.ts';
+import search from '../search.ts';
 
 test("searches for features containing the keyword 'radius'", t => {
   const searchResult = search(find)('radius');

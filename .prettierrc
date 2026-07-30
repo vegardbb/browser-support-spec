@@ -1,0 +1,9 @@
+{
+  "arrowParens": "always",
+  "semi": false,
+  "tabWidth": 4,
+  "useTabs": true,
+  "experimentalTernaries": false,
+  "singleQuote": true,
+  "trailingComma": "none"
+}

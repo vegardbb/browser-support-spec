@@ -1,7 +1,7 @@
 import test from 'ava';
 
-import getHelpText from '../bin/getHelpText.js';
-import helpText from '../bin/helpText.js';
+import getHelpText from '../bin/getHelpText.ts';
+import helpText from '../bin/helpText.ts';
 
 test('breaks lines in the help text that are over 100 characters long', t => {
   const result = getHelpText(helpText, 100);

@@ -1,7 +1,7 @@
 import test from 'ava';
 
-import { getSupport } from '../fake/fakeCanIUse.js';
-import list from '../list.js';
+import { getSupport } from '../fake/fakeCanIUse.ts';
+import list from '../list.ts';
 
 const requiredKeys = ['and_chr', 'and_ff', 'and_qq', 'and_uc', 'android', 'baidu', 'chrome', 'edge', 'firefox', 'ie_mob', 'ios_saf', 'op_mob', 'opera', 'safari', 'samsung'];
 

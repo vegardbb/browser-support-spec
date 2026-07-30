@@ -1,4 +1,4 @@
-import browserNames from './shortNamesMap.js';
+import browserNames from './shortNamesMap.ts';
 
 const getBrowserScope = (getBrowsers: () => string[]) => (): string => getBrowsers()
   .map(id => browserNames.get(id))

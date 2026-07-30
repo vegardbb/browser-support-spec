@@ -1,4 +1,4 @@
-import { getVersion } from '../getVersion.js';
+import { getVersion } from '../getVersion.ts';
 
 const helpText = `
 browser-support-spec

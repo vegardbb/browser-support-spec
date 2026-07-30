@@ -6,29 +6,11 @@
     "node": ">=24.15.0"
   },
   "type": "module",
-  "main": "dist/bin/index.js",
-  "files": [
-    "dist/bin",
-    "dist/getVersion.d.ts",
-    "dist/getVersion.js",
-    "dist/getVersion.js.map",
-    "dist/list.d.ts",
-    "dist/list.js",
-    "dist/list.js.map",
-    "dist/package.json",
-    "dist/search.d.ts",
-    "dist/search.js",
-    "dist/search.js.map"
-  ],
+  "main": "bin/index.ts",
   "c8": {
     "all": true,
-    "include": [
-      "dist/**/*.js"
-    ],
     "exclude": [
-      "dist/bin/index.js",
-      "dist/fake/**",
-      "dist/tests/**",
+      "bin/index.ts",
       "coverage/*"
     ],
     "reporter": [
@@ -37,15 +19,13 @@
     ]
   },
   "scripts": {
-    "build": "tsc",
     "check-types": "tsc --noEmit",
-    "prepack": "npm run build",
-    "report-coverage": "npm run build --silent && c8 ava \"dist/tests/**/*.test.js\"",
-    "test": "npm run build --silent && ava \"dist/tests/**/*.test.js\"",
-    "version": "npm run build --silent && node ./dist/bin/index.js version"
+    "report-coverage": "c8 node --test ",
+    "test": "node --test",
+    "version": "node ./bin/index.ts version"
   },
   "bin": {
-    "browser-support-spec": "./dist/bin/index.js"
+    "browser-support-spec": "./bin/index.ts"
   },
   "repository": {
     "type": "git",
@@ -75,13 +55,13 @@
   },
   "homepage": "https://github.com/vegardbb/browser-support-spec#readme",
   "dependencies": {
-    "caniuse-api": "^3.0.0"
+    "caniuse-api": "^4.0.0"
   },
   "devDependencies": {
     "@types/caniuse-api": "^3.0.6",
     "@types/node": "^26.1.2",
-    "ava": "^8.0.0",
     "c8": "^12.0.0",
+    "prettier": "^3.9.6",
     "typescript": "^7.0.2"
   }
 }

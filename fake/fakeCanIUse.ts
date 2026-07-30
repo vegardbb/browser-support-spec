@@ -1,4 +1,4 @@
-import type { SupportMap } from '../list.js';
+import type { SupportMap } from '../list.ts';
 
 export const find = (query: string): string[] => {
   if (query === 'inline-flex' || query === 'flexbox') return ['flexbox'];

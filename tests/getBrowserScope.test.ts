@@ -1,7 +1,7 @@
 import test from 'ava';
 
-import { getBrowserScope } from '../fake/fakeCanIUse.js';
-import getScope from '../bin/getBrowserScope.js';
+import { getBrowserScope } from '../fake/fakeCanIUse.ts';
+import getScope from '../bin/getBrowserScope.ts';
 
 const expectedScope = `Chrome for Android
 Firefox for Android

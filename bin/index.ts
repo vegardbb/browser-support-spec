@@ -3,13 +3,13 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { find, getBrowserScope as getCanIUseBrowserScope, getSupport } from 'caniuse-api';
 
-import getBrowserScope from './getBrowserScope.js';
-import getHelpText from './getHelpText.js';
-import helpText from './helpText.js';
-import browserNames from './shortNamesMap.js';
-import { getVersion } from '../getVersion.js';
-import list, { type BrowserVersions } from '../list.js';
-import search from '../search.js';
+import getBrowserScope from './getBrowserScope.ts';
+import getHelpText from './getHelpText.ts';
+import helpText from './helpText.ts';
+import browserNames from './shortNamesMap.ts';
+import { getVersion } from '../getVersion.ts';
+import list, { type BrowserVersions } from '../list.ts';
+import search from '../search.ts';
 
 const printSearchResult = (query: string): string => search(find)(query).join('\n');
 
