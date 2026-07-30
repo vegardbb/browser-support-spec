@@ -1,13 +1,12 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "allowSyntheticDefaultImports": true,
-    "declaration": true,
     "esModuleInterop": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "noEmit": true,
     "resolveJsonModule": true,
-    "rootDir": ".",
-    "sourceMap": true,
     "strict": true,
     "target": "ES2024",
     "types": ["node"]

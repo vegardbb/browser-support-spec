@@ -1,12 +1,13 @@
-import test from 'ava';
+import assert from 'node:assert/strict';
+import test from 'node:test';
 
 import getHelpText from '../bin/getHelpText.ts';
 import helpText from '../bin/helpText.ts';
 
-test('breaks lines in the help text that are over 100 characters long', t => {
+test('breaks lines in the help text that are over 100 characters long', () => {
   const result = getHelpText(helpText, 100);
 
-  t.true(result.split('\n').every(line => line.length <= 100));
-  t.true(result.includes('Node.js v24.15 (or later)'));
-  t.true(result.includes('browser-support-spec 2.0.0, built on 30 Jul 2026'));
+  assert.ok(result.split('\n').every(line => line.length <= 100));
+  assert.ok(result.includes('Node.js v24.15 (or later)'));
+  assert.ok(result.includes('browser-support-spec 2.0.0, built on 30 Jul 2026'));
 });

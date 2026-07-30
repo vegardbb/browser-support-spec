@@ -3,7 +3,7 @@ Node.js command-line application that generates a list of browsers that support 
 
 ## Development
 
-This project requires Node.js 24.15 or later. The TypeScript 7 source is compiled to Node ESM in `dist/`.
+This project requires Node.js 24.15 or later. Node runs the TypeScript 7 source files directly using native type stripping.
 
 ```bash
 npm install
@@ -11,7 +11,7 @@ npm run check-types
 npm test
 ```
 
-Use `npm run build` to compile the executable and `npm run report-coverage` to produce a coverage report. Do not edit generated files in `dist/`.
+Use `npm run report-coverage` to produce a coverage report.
 
 ## Setup
 

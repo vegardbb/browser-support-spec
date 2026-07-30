@@ -19,9 +19,9 @@
     ]
   },
   "scripts": {
-    "check-types": "tsc --noEmit",
-    "report-coverage": "c8 node --test ",
-    "test": "node --test",
+    "check-types": "tsc",
+    "report-coverage": "c8 node --test tests/*.test.ts",
+    "test": "node --test tests/*.test.ts",
     "version": "node ./bin/index.ts version"
   },
   "bin": {

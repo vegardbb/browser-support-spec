@@ -11,7 +11,10 @@ import { getVersion } from '../getVersion.ts';
 import list, { type BrowserVersions } from '../list.ts';
 import search from '../search.ts';
 
-const printSearchResult = (query: string): string => search(find)(query).join('\n');
+const printSearchResult = (query: string): string => {
+  const result = search(find)(query);
+  return Array.isArray(result) ? result.join('\n') : result;
+};
 
 const printListResult = (features: readonly string[]): string => Object.entries(list(getSupport)(features))
   .map(([id, version]) => `${browserNames.get(id) ?? id}: ${version}`)

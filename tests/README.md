@@ -1,6 +1,6 @@
 # Testing
 
-This project uses [AVA](https://github.com/avajs/ava) for unit testing. Test files are written in TypeScript and compiled to ESM in `dist/tests/` before AVA runs them. Run the test suite with:
+This project uses the native [Node.js test runner](https://nodejs.org/api/test.html) for unit testing. Test files are written in TypeScript and run directly by Node.js. Run the test suite with:
 
 ```bash
 npm test
@@ -12,8 +12,12 @@ Each of the test cases on the project is identified by a capital letter. Each le
 
 ```javascript
 // case A
-test("Name of test case A", (t) => {
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+test('Name of test case A', () => {
   // Code for test case A goes here
+  assert.equal(actual, expected);
 });
 ```
 

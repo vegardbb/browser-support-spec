@@ -1,5 +1,6 @@
-export type FindAPI = (query: string) => string[];
+export type SearchResult = string | string[];
+export type FindAPI = (query: string) => SearchResult;
 
-const search = (findAPI: FindAPI) => (query: string): string[] => findAPI(query);
+const search = (findAPI: FindAPI) => (query: string): SearchResult => findAPI(query);
 
 export default search;

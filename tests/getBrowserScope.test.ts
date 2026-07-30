@@ -1,4 +1,5 @@
-import test from 'ava';
+import assert from 'node:assert/strict';
+import test from 'node:test';
 
 import { getBrowserScope } from '../fake/fakeCanIUse.ts';
 import getScope from '../bin/getBrowserScope.ts';
@@ -19,6 +20,6 @@ Opera
 Safari
 Samsung web browser`;
 
-test('gets the browser scope and converts it to a newline-separated string', t => {
-  t.is(getScope(getBrowserScope)(), expectedScope);
+test('gets the browser scope and converts it to a newline-separated string', () => {
+  assert.equal(getScope(getBrowserScope)(), expectedScope);
 });
