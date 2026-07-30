@@ -8,8 +8,8 @@
 
 ## Architecture
 
-- Keep the domain modules small and dependency-injected: [`search.ts`](search.ts) accepts a `find` function and [`list.ts`](list.ts) accepts a `getSupport` function. Do not import `caniuse-api` directly into these modules.
-- Treat [`bin/index.ts`](bin/index.ts) as the composition and CLI boundary for real `caniuse-api`, filesystem, and console interactions. Keep reusable behavior testable outside the executable.
+- Keep the domain modules small and dependency-injected: [`search.ts`](search.ts) accepts a `find` function and [`list.ts`](list.ts) accepts a `getSupport` function. Do not import data sources directly into these modules.
+- Treat [`data/api.ts`](data/api.ts) as the adapter for raw CanIUse and MDN browser-compatibility data. Treat [`bin/index.ts`](bin/index.ts) as the composition and CLI boundary for this data API, filesystem, and console interactions. Keep reusable behavior testable outside the executable.
 - Preserve the `list` input contract: its returned function receives an array of feature identifiers and returns browser IDs mapped to their earliest fully supported version.
 
 ## Tests and documentation

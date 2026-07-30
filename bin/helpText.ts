@@ -9,7 +9,7 @@ Synopsis
   browser-support-spec {scope | search keyword | list feature... | print feature...  | version | help}
 
 Description
-  browser-support-spec is a command-line tool that runs in the Node.js runtime environment. You are therefore required to have Node.js v24.15 (or later) installed for this software to run. It runs queries on the CanIUse API to generate browser support lists containing the names of all the web browsers that support all of the required web features specified in the query.
+  browser-support-spec is a command-line tool that runs in the Node.js runtime environment. You are therefore required to have Node.js v24.15 (or later) installed for this software to run. It reads local CanIUse and MDN compatibility data to generate browser support lists containing the names of all the web browsers that support all of the required web features specified in the query.
 
   browser-support-spec accepts the following commands:
 

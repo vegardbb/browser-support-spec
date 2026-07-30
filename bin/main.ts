@@ -1,14 +1,14 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-	find,
-	getBrowserScope as getCanIUseBrowserScope,
-	getSupport
-} from 'caniuse-api'
 
 import getHelpText from './getHelpText.ts'
 import helpText from './helpText.ts'
 import { getBrowserScope, serialize } from './browsers.ts'
+import {
+	find,
+	getBrowserScope as getDataBrowserScope,
+	getSupport
+} from '../data/api.ts'
 import { getVersion } from '../getVersion.ts'
 import list, { type BrowserVersions, type SupportAPI } from '../list.ts'
 import search, { type FindAPI } from '../search.ts'
@@ -67,7 +67,7 @@ export interface CliDependencies {
 
 const defaultDependencies: CliDependencies = {
 	find,
-	getBrowserScope: getCanIUseBrowserScope,
+	getBrowserScope: getDataBrowserScope,
 	getSupport,
 	writeFileSync,
 	log: console.log,
